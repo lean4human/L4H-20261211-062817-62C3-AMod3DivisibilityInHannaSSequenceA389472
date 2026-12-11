@@ -24,6 +24,30 @@
           "value": "该函数方程定义了 OEIS A389472，其前几项为变量的一次幂至五次幂，系数依次为 1、1、2、3、6。修订版 7 的 COMMENT 3 猜想了这一整除性。\n\n函数方程给出系数递推（指标不小于三时成立）：每个系数等于对所有指标求和，各项为该指标处的系数乘以一个二项式系数，其上项为该指标，下项为给定指标加二再减去该指标的二倍。证明提取系数，并结合关于三进制最低位数字的 Lucas 型模 3 同余：二项式系数模 3 同余于去掉三进制最低位后两数所成的二项式系数与两个最低位数字所成的二项式系数之积。再对指标作强归纳即得结论。"
         }
       },
+      "review": {
+        "boundary_cases": "$n=1$ is excluded and necessary: $a_2=1$. The first index covered is $a_5=6$.",
+        "correspondence": {
+          "conclusion": "$3\\mid a_{3n-1}$ for every integer $n>1$.",
+          "correspondence": "The Lean statement quantifies over all A : PowerSeries ℤ with `constantCoeff A = 0`, `coeff 2 A = 1` and `A.subst (X^2 + X^3) = X^2 * (1 + A)`, which is exactly the source's normalized series (eq:def with a_0 = 0 and the initial condition a_2 = 1). By dot-notation resolution `A.subst B` places A in the PowerSeries argument f of `PowerSeries.subst a f`, so it denotes A(B) = A(q(x)), as intended, and q has zero constant term, so the substitution is well defined. The conclusion `∀ n, 1 < n → 3 ∣ coeff (3*n - 1) A` is exactly Theorem 1. The ℕ subtraction is exact for n ≥ 1, and n = 1 is excluded as in the source. The hypotheses are satisfiable because the source's recurrence gives existence (A389472).",
+          "definitions": "The normalized series is $A(x)=\\sum_{m\\ge0}a_mx^m\\in\\mathbb Z[[x]]$ with $a_0=0$, $a_2=1$ and $A(q(x))=x^2(1+A(x))$, where $q(x)=x^2+x^3$ and $A(q(x))$ is formal substitution (well defined since $q$ has zero constant term). This is OEIS A389472.",
+          "hypotheses": "$a_0=0$, $a_2=1$, $A(x^2+x^3)=x^2(1+A(x))$.",
+          "reviewer": "site-review-x5xCOThjQY2ln2xzVgcbcqceOlem_WcwyY8JxnHpmOw",
+          "scope": "Original curated target direct-89f94747b22e50aed7ef3ea1 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "Let $q(x)=x^2+x^3$. Let $A(x)=\\sum_{m\\ge0}a_mx^m\\in\\mathbb Z[[x]]$ satisfy $a_0=0$, $a_2=1$ and $A(q(x))=x^2(1+A(x))$ (formal substitution, well defined since $q$ has zero constant term). Then $3\\mid a_{3n-1}$ for every integer $n>1$. The case $n=1$ is excluded, since $a_2=1$. The first case covered is $a_5=6$."
+        },
+        "dependencies": "Coefficient recurrence $a_m=\\sum_k a_k\\binom{k}{m+2-2k}$ for $m\\ge3$; Lucas-type congruence $\\binom{3u+r}{3v+s}\\equiv\\binom uv\\binom rs\\pmod 3$; strong induction.",
+        "domains": "$A$ ranges over formal power series with integer coefficients; $n$ over natural numbers.",
+        "evidence": {
+          "audit_sha256": "f177efd2088e96cf873cd867541931175048f01153321b048ad1513fc778f6a1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e632664ad1ab7fce61022593b79b8e7555d2bc2d749139926646ee34f1df24c1"
+        },
+        "nonvacuity": "The source shows that $a_1=a_2=1$ and the recurrence (eq:rec) determine a unique integer solution and establish its existence (A(x)=x+x^2+2x^3+3x^4+6x^5+...).",
+        "preparer": "site-publication-6f824ee88a1fc79ca9ce9ac6a01aba67656cf8e2",
+        "reviewer": "site-review-x5xCOThjQY2ln2xzVgcbcqceOlem_WcwyY8JxnHpmOw",
+        "source_sha256": "b045c36fee275d27686c8659fa669f3c2fd86cc4c7b5a50d5cf6d80cf31b39b8",
+        "target_digest": "35f0b0e903ecb5f9a84333a91e193a248b7a0c055248737c6186434a9fd872c4"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "6f824ee88a1fc79ca9ce9ac6a01aba67656cf8e2",
         "sha256": "b045c36fee275d27686c8659fa669f3c2fd86cc4c7b5a50d5cf6d80cf31b39b8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "35f0b0e903ecb5f9a84333a91e193a248b7a0c055248737c6186434a9fd872c4"
     }
   }
